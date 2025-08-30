@@ -5,10 +5,10 @@ import { Sparkles, ArrowRight } from "lucide-react"
 
 export function CategoryShop() {
   const categories = [
-    { name: 'Rings', emoji: '💍', href: '/products?category=rings', description: 'Engagement, wedding & statement rings' },
-    { name: 'Necklaces', emoji: '📿', href: '/products?category=necklaces', description: 'Elegant chains and pendants' },
-    { name: 'Bracelets', emoji: '✨', href: '/products?category=bracelets', description: 'Delicate and statement bracelets' },
-    { name: 'Earrings', emoji: '💫', href: '/products?category=earrings', description: 'Studs, hoops & drop earrings' },
+    { name: 'Rings', emoji: '💍', category: 'rings', description: 'Engagement, wedding & statement rings' },
+    { name: 'Necklaces', emoji: '📿', category: 'necklaces', description: 'Elegant chains and pendants' },
+    { name: 'Bracelets', emoji: '✨', category: 'bracelets', description: 'Delicate and statement bracelets' },
+    { name: 'Earrings', emoji: '💫', category: 'earrings', description: 'Studs, hoops & drop earrings' },
   ]
 
   return (
@@ -19,7 +19,7 @@ export function CategoryShop() {
           <div className="flex items-center justify-center mb-12 gap-3">
             <Sparkles className="w-6 h-6 text-[#e0b75a]" />
             <div className="text-center">
-              <h2 className="font-playfair font-bold text-3xl md:text-4xl text-black mb-4">
+              <h2 className="font-serif font-extrabold text-3xl md:text-4xl text-black">
                 Shop by Category
               </h2>
               <p className="font-inter text-lg text-[#5a4f3c] max-w-2xl mx-auto">
@@ -34,7 +34,7 @@ export function CategoryShop() {
             {categories.map((category) => (
               <Link
                 key={category.name}
-                href={category.href}
+                href={`/products?category=${category.category}`}
                 className="group bg-[#fffdf8] rounded-2xl p-6 text-center hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 border border-[#f3e2bb]"
               >
                 <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
