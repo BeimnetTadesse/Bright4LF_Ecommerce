@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Heart, ShoppingBag, Sparkles, ArrowRight } from "lucide-react"
 import { useState } from "react"
 
@@ -18,6 +19,7 @@ interface ProductCardProps {
 
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const [favorite, setFavorite] = useState(false)
+  const router = useRouter()
 
   const toggleFavorite = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -29,6 +31,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     e.preventDefault()
     e.stopPropagation()
     alert(`Added ${product.name} to cart!`)
+  }
+
+  const handleViewDetails = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    router.push(`/products/${product.id}`)
   }
 
   return (
@@ -68,11 +76,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <h3 className="font-serif font-semibold text-gray-900 mb-2 line-clamp-1">{product.name}</h3>
         <div className="flex items-center justify-between">
           <span className="text-lg font-bold text-black">${product.price.toLocaleString()}</span>
-          <Link href={`/products/${product.id}`}>
-            <button className="px-3 py-1 border border-[#ebd298] rounded hover:bg-[#fff8e1] bg-[#fffefa] transition text-sm text-[#e0b75a] font-inter">
-              View Details
-            </button>
-          </Link>
+          <button 
+            onClick={handleViewDetails}
+            className="px-3 py-1 border border-[#ebd298] rounded hover:bg-[#fff8e1] bg-[#fffefa] transition text-sm text-[#e0b75a] font-inter"
+          >
+            View Details
+          </button>
         </div>
       </div>
     </Link>
@@ -88,6 +97,13 @@ const featuredProducts: Product[] = [
 ]
 
 export const FeaturedProducts = () => {
+  const router = useRouter()
+
+  const handleViewAllProducts = (e: React.MouseEvent) => {
+    e.preventDefault()
+    router.push("/products")
+  }
+
   return (
     <>
       {/* Featured Products Section */}
@@ -117,17 +133,16 @@ export const FeaturedProducts = () => {
 
           {/* View All Button */}
           <div className="text-center mb-16">
-            <Link href="/products">
-              <button className="inline-flex items-center justify-center px-8 py-3 border-1 border-[#e0b75a] text-[#e0b75a] font-inter font-medium rounded-lg hover:bg-[#e0b75a] hover:text-[#fffbf1] transition-all duration-300">
-                View All Products
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </button>
-            </Link>
+            <button 
+              onClick={handleViewAllProducts}
+              className="inline-flex items-center justify-center px-8 py-3 border-1 border-[#e0b75a] text-[#e0b75a] font-inter font-medium rounded-lg hover:bg-[#e0b75a] hover:text-[#fffbf1] transition-all duration-300"
+            >
+              View All Products
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </button>
           </div>
         </div>
       </section>
-
-      
     </>
   )
 }
