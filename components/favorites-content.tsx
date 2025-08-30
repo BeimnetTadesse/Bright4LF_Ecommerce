@@ -5,6 +5,16 @@ import { Heart, ArrowLeft, ShoppingBag } from "lucide-react"
 import { useFavorites } from "@/contexts/favorites-context"
 import { FavoriteCard } from "./favorite-card"
 
+interface Product {
+  id: number
+  name: string
+  price: number
+  image: string
+  category: string
+  description: string
+}
+
+
 export function FavoritesContent() {
   const { state: favoritesState } = useFavorites()
 
@@ -63,7 +73,7 @@ export function FavoritesContent() {
 
         {/* Favorites Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {favoritesState.items.map((product: any) => (
+          {favoritesState.items.map((product: Product) => (
             <FavoriteCard key={product.id} product={product} />
           ))}
         </div>
