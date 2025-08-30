@@ -130,7 +130,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
               className={`flex-1 px-6 py-3 border rounded font-sans font-medium transition-colors flex items-center justify-center ${
                 isFavorited
                   ? "text-red-500 border-red-300 bg-red-50 hover:bg-red-100"
-                  : "text-gray-700 hover:border-red-300 hover:bg-red-50 hover:text-red-500"
+                  : "text-[#e0b75a] hover:border-red-300 hover:bg-red-50 hover:text-red-500"
               }`}
               onClick={handleToggleFavorite}
             >
