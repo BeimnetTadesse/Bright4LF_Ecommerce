@@ -68,7 +68,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
           <div>
             <h1 className="font-serif font-bold text-3xl text-gray-900 mb-3">{product.name}</h1>
             <div className="flex items-center gap-2 mb-4">
-              <p className="text-3xl font-bold text-[#8b5e3c]">{formatPrice(product.price)}</p>
+              <p className="text-3xl font-bold text-[#e0b75a]">{formatPrice(product.price)}</p>
               <div className="h-4 w-px bg-gray-300 mx-2"></div>
               <div className="flex items-center">
                 {[...Array(5)].map((_, i) => (
