@@ -8,16 +8,15 @@ import { ProductCard } from "@/components/product-card"
 import { Sparkles } from "lucide-react"
 
 export default function ProductsPage() {
-  const [activeCategory, setActiveCategory] = useState("all")
-  const searchParams = useSearchParams()
 
-  // Read category from URL query parameter on component mount
-  useEffect(() => {
+
+  const searchParams = useSearchParams()
+  const [activeCategory, setActiveCategory] = useState(() => {
     const category = searchParams.get('category')
-    if (category && ['rings', 'necklaces', 'bracelets', 'earrings'].includes(category)) {
-      setActiveCategory(category)
-    }
-  }, [searchParams])
+    return category && ['rings','necklaces','bracelets','earrings'].includes(category)
+      ? category
+      : 'all'
+  })
 
   // Filter products based on selected category
   const filteredProducts =
