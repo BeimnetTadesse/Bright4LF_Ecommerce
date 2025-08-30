@@ -1,7 +1,6 @@
 import { products } from "@/components/product-grid"
 import { ProductDetail } from "@/components/product-detail"
 import { ProductImageGallery } from "@/components/product-image-gallery"
-import { RelatedProducts } from "@/components/related-products"
 
 interface ProductPageProps {
   params: { id: string }
