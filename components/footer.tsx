@@ -6,7 +6,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#fffbf1] border-t border-[#e0b75a]/30">
+    <footer className="bg-[#fffcf5] border-t border-[#e0b75a]/30">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand Section */}
@@ -98,15 +98,16 @@ export function Footer() {
             © {currentYear} Lumina Jewelry. All rights reserved.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <Link href="/privacy" className="font-sans text-[#5a4f3c]/70 text-sm hover:text-[#e0b75a] transition-colors font-normal">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="font-sans text-[#5a4f3c]/70 text-sm hover:text-[#e0b75a] transition-colors font-normal">
-              Terms of Service
-            </Link>
-            <Link href="/returns" className="font-sans text-[#5a4f3c]/70 text-sm hover:text-[#e0b75a] transition-colors font-normal">
-              Returns & Exchanges
-            </Link>
+          <span className="font-sans text-[#5a4f3c]/70 text-sm hover:text-[#e0b75a] transition-colors font-normal cursor-pointer">
+  Privacy Policy
+</span>
+<span className="font-sans text-[#5a4f3c]/70 text-sm hover:text-[#e0b75a] transition-colors font-normal cursor-pointer">
+  Terms of Service
+</span>
+<span className="font-sans text-[#5a4f3c]/70 text-sm hover:text-[#e0b75a] transition-colors font-normal cursor-pointer">
+  Returns & Exchanges
+</span>
+
           </div>
         </div>
       </div>
