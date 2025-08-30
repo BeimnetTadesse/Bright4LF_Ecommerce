@@ -9,7 +9,7 @@ const Contact = () => {
         <div className="text-center mb-12">
           <h1 className="font-serif font-bold text-4xl text-gray-900 mb-4">Contact Us</h1>
           <p className="font-inter text-lg text-gray-600 max-w-2xl mx-auto">
-            We're here to help with any questions about our jewelry collection or services. 
+            We&apos;re here to help with any questions about our jewelry collection or services. 
             Get in touch with our expert team.
           </p>
         </div>
@@ -165,7 +165,7 @@ const Contact = () => {
               </form>
 
               <p className="font-inter text-gray-500 text-sm text-center mt-4">
-                We'll get back to you within 24 hours
+                We&apos;ll get back to you within 24 hours
               </p>
             </div>
           </div>
