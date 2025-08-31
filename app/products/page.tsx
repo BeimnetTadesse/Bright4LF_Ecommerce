@@ -1,25 +1,27 @@
-"use client" 
+// products/page.tsx
+"use client";
 
-import { useState } from "react"
-import { useSearchParams } from "next/navigation"
-import { products } from "@/components/product-grid"
-import { CategoryFilter } from "@/components/category-filter"
-import { ProductCard } from "@/components/product-card"
-import { Sparkles } from "lucide-react"
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { products } from "@/components/product-grid";
+import { CategoryFilter } from "@/components/category-filter";
+import { ProductCard } from "@/components/product-card";
+import { Sparkles } from "lucide-react";
 
-export default function ProductsPageClientWrapper() {
-  const searchParams = useSearchParams()
+// Create a client component that uses useSearchParams
+function ProductsContent() {
+  const searchParams = useSearchParams();
   const [activeCategory, setActiveCategory] = useState(() => {
-    const category = searchParams.get("category")
-    return category && ['rings','necklaces','bracelets','earrings'].includes(category)
+    const category = searchParams.get("category");
+    return category && ["rings", "necklaces", "bracelets", "earrings"].includes(category)
       ? category
-      : 'all'
-  })
+      : "all";
+  });
 
   const filteredProducts =
     activeCategory === "all"
       ? products
-      : products.filter((p) => p.category === activeCategory)
+      : products.filter((p) => p.category === activeCategory);
 
   return (
     <div className="min-h-screen bg-[#fffbf1]">
@@ -46,5 +48,14 @@ export default function ProductsPageClientWrapper() {
         </div>
       </main>
     </div>
-  )
+  );
+}
+
+// Wrap the client component in Suspense
+export default function ProductsPageClientWrapper() {
+  return (
+    <Suspense fallback={<div>Loading products...</div>}>
+      <ProductsContent />
+    </Suspense>
+  );
 }

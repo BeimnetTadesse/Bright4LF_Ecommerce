@@ -2,7 +2,6 @@
 
 import { useCart } from "@/contexts/cart-context"
 import { Minus, Plus, Trash2 } from "lucide-react"
-import Link from "next/link"
 
 interface CartItemProps {
   item: {

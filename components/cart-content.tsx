@@ -2,7 +2,6 @@
 
 import { useCart } from "@/contexts/cart-context"
 import { CartItem } from "@/components/cart-item"
-import { ShoppingBag, ArrowRight } from "lucide-react"
 import Link from "next/link"
 
 export function CartContent() {
