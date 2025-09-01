@@ -5,6 +5,7 @@ import { Header } from "@/components/header";
 import { CartProvider } from "@/contexts/cart-context";
 import { FavoritesProvider } from "@/contexts/favorites-context";
 import { Footer } from "@/components/footer";
+import { CurrencyProvider } from "@/contexts/currency-context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lumina",
+  title: "Bright4LF",
   description: "Timeless Elegance"
 };
 
@@ -31,6 +32,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <CurrencyProvider>
            <CartProvider>
           <FavoritesProvider>
             <div className="min-h-screen flex flex-col">
@@ -42,6 +44,7 @@ export default function RootLayout({
             </div>
           </FavoritesProvider>
         </CartProvider>
+        </CurrencyProvider>
       </body>
     </html>
   );
