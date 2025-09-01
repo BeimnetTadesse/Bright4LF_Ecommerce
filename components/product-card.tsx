@@ -4,6 +4,10 @@ import Link from "next/link"
 import { Heart, ShoppingBag } from "lucide-react"
 import { useCart } from "@/contexts/cart-context"
 import { useFavorites } from "@/contexts/favorites-context"
+import { useCurrency } from "@/contexts/currency-context"
+import { formatPrice } from "@/utils/currency"
+import { useEffect } from "react"
+
 import * as React from "react"
 
 // -----------------
@@ -82,7 +86,17 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useCart()
   const { addFavorite, removeFavorite, isFavorite } = useFavorites()
+  const { currencyCode, currencySymbol, exchangeRate, isLoading } = useCurrency()
   const favorite = isFavorite(product.id)
+
+  // Debug logging
+  useEffect(() => {
+    if (!isLoading) {
+      console.log(`Currency: ${currencyCode}, Symbol: ${currencySymbol}, Rate: ${exchangeRate}`)
+      console.log(`Product price: $${product.price}, Converted: ${product.price * exchangeRate} ${currencyCode}`)
+      console.log(`Formatted price: ${formatPrice(product.price, exchangeRate, currencyCode, currencySymbol)}`)
+    }
+  }, [isLoading, currencyCode, currencySymbol, exchangeRate, product.price])
 
   const handleFavoriteToggle = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -98,6 +112,22 @@ export function ProductCard({ product }: ProductCardProps) {
     e.preventDefault()
     e.stopPropagation()
     addItem(product)
+  }
+
+  // Show loading skeleton while currency data is loading
+  if (isLoading) {
+    return (
+      <Card className="group overflow-hidden hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+        <div className="relative overflow-hidden">
+          <div className="w-full h-64 bg-gray-200 animate-pulse"></div>
+        </div>
+        <CardContent>
+          <div className="h-4 bg-gray-200 rounded animate-pulse mb-2"></div>
+          <div className="h-6 bg-gray-200 rounded animate-pulse mb-4"></div>
+          <div className="h-4 bg-gray-200 rounded animate-pulse"></div>
+        </CardContent>
+      </Card>
+    )
   }
 
   return (
@@ -144,7 +174,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </h3>
           <div className="flex items-center justify-between">
             <span className="text-lg font-bold text-black">
-              ${product.price.toLocaleString()}
+              {formatPrice(product.price, exchangeRate, currencyCode, currencySymbol)}
             </span>
             <Button variant="outline" size="sm" className="font-inter">
               View Details
