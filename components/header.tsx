@@ -5,6 +5,7 @@ import { useState } from "react"
 import { useCart } from "@/contexts/cart-context"
 import { useFavorites } from "@/contexts/favorites-context"
 import { usePathname } from "next/navigation"
+import Image from "next/image"
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -27,13 +28,19 @@ export function Header() {
       <div className="container mx-auto px-4 py-4  flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#e0b75a]/50 to-[#d4a72f]/50 flex items-center justify-center shadow-md">
-            <span className="text-[#fcf5e6] font-bold text-sm">L</span>
-          </div>
-          <span className="font-serif font-extrabold text-2xl tracking-wider text-black">
-            Lumina
-          </span>
-        </Link>
+      {/* Logo image */}
+      <Image
+        src="/images/logo3.png"
+        alt="Bright4LF Logo"
+        width={50}
+        height={50}
+        className="rounded-full shadow-sm"
+      />
+      {/* Logo text */}
+      <span className="font-serif ml-2 font-extrabold text-2xl tracking-wider text-black">
+        Bright4LF
+      </span>
+    </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-8 bg-[#fffbf1]/50 backdrop-blur-md px-4 py-2 rounded-md">
