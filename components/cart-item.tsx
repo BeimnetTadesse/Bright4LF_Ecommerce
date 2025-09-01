@@ -1,6 +1,8 @@
 "use client"
 
 import { useCart } from "@/contexts/cart-context"
+import { useCurrency } from "@/contexts/currency-context"
+import { formatPrice } from "@/utils/currency"
 import { Minus, Plus, Trash2 } from "lucide-react"
 
 interface CartItemProps {
@@ -16,9 +18,7 @@ interface CartItemProps {
 
 export function CartItem({ item }: CartItemProps) {
   const { updateQuantity, removeItem } = useCart()
-
-  const formatPrice = (price: number) =>
-    new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price)
+  const { currencyCode, currencySymbol, exchangeRate, isLoading } = useCurrency()
 
   const getCategoryBadge = (category: string) => {
     const categoryMap: Record<string, string> = {
@@ -28,6 +28,43 @@ export function CartItem({ item }: CartItemProps) {
       earrings: "💎 Earrings",
     }
     return categoryMap[category] || category
+  }
+
+  // Show loading skeleton while currency data is loading
+  if (isLoading) {
+    return (
+      <div className="rounded-lg p-4 shadow-sm bg-[#fffdf8]">
+        <div className="flex gap-4">
+          {/* Loading skeleton for image */}
+          <div className="flex-shrink-0">
+            <div className="w-20 h-20 bg-gray-200 rounded-md animate-pulse"></div>
+          </div>
+          
+          {/* Loading skeleton for content */}
+          <div className="flex-1 min-w-0">
+            <div className="flex justify-between items-start mb-2">
+              <div className="space-y-2">
+                <div className="h-4 w-32 bg-gray-200 rounded animate-pulse"></div>
+                <div className="h-3 w-24 bg-gray-200 rounded animate-pulse"></div>
+              </div>
+              <div className="h-4 w-4 bg-gray-200 rounded animate-pulse"></div>
+            </div>
+            
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="h-8 w-8 bg-gray-200 rounded animate-pulse"></div>
+                <div className="w-8 h-4 bg-gray-200 rounded animate-pulse"></div>
+                <div className="h-8 w-8 bg-gray-200 rounded animate-pulse"></div>
+              </div>
+              <div className="space-y-1 text-right">
+                <div className="h-4 w-16 bg-gray-200 rounded animate-pulse"></div>
+                <div className="h-3 w-12 bg-gray-200 rounded animate-pulse"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -80,9 +117,13 @@ export function CartItem({ item }: CartItemProps) {
   
           {/* Price */}
           <div className="text-right text-[#5a4f3c]">
-            <p className="font-semibold">{formatPrice(item.price * item.quantity)}</p>
+            <p className="font-semibold">
+              {formatPrice(item.price * item.quantity, exchangeRate, currencyCode, currencySymbol)}
+            </p>
             {item.quantity > 1 && (
-              <p className="text-sm text-[#5a4f3c]/70">{formatPrice(item.price)} each</p>
+              <p className="text-sm text-[#5a4f3c]/70">
+                {formatPrice(item.price, exchangeRate, currencyCode, currencySymbol)} each
+              </p>
             )}
           </div>
         </div>
